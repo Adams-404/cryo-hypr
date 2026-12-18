@@ -29,6 +29,11 @@ hl.monitor({
     scale    = 1,
 })
 
+-- Persistent Display Scale override (from Settings -> Display Scale)
+pcall(function()
+    dofile(os.getenv("HOME") .. "/.config/hypr/display_scale.lua")
+end)
+
 
 ---------------------
 ---- MY PROGRAMS ----

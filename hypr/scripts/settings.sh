@@ -14,8 +14,11 @@ case "$1" in
     color|theme)
         exec "$HOME/.config/hypr/scripts/theme_color.sh" menu
         ;;
-    font|fontsize|scale)
+    font|fontsize)
         exec "$HOME/.config/hypr/scripts/fontsize.sh" menu
+        ;;
+    display|scaling|scale|dpi)
+        exec "$HOME/.config/hypr/scripts/display_scale.sh" menu
         ;;
     wifi|network)
         exec "$HOME/.config/hypr/scripts/wifi.sh"
@@ -27,9 +30,9 @@ case "$1" in
         exec pavucontrol &
         ;;
     *)
-        OPTIONS="󰏘   Theme Accent Color (Manual Picker or Auto Wallpaper)\n   Glass and Blur Style (Liquid, Frosted, Crystal, Deep, Off)\n   Wallpaper Chooser (Live Preview)\n   Font and Text Size (Compact, Medium, Standard, Large)\n   Wi-Fi Wireless Networks\n   Network Connections Editor\n   Audio Mixer and Sound Devices\n   Keybindings and Documentation (README)"
+        OPTIONS="󰏘   Theme Accent Color (Manual Picker or Auto Wallpaper)\n   Glass and Blur Style (Liquid, Frosted, Crystal, Deep, Off)\n   Wallpaper Chooser (Live Preview)\n󰍹   Display Scale (100% Native, 125%, 150%, Auto)\n   Font and Text Size (Compact, Medium, Standard, Large)\n   Wi-Fi Wireless Networks\n   Network Connections Editor\n   Audio Mixer and Sound Devices\n   Keybindings and Documentation (README)"
 
-        CHOSEN=$(printf "%b" "$OPTIONS" | wofi --dmenu --prompt "Settings & Preferences..." --width 480 --height 380)
+        CHOSEN=$(printf "%b" "$OPTIONS" | wofi --dmenu --prompt "Settings & Preferences..." --width 480 --height 420)
 
         case "$CHOSEN" in
             *"Theme Accent Color"*)
@@ -40,6 +43,9 @@ case "$1" in
                 ;;
             *"Wallpaper"*)
                 "$HOME/.config/hypr/scripts/wallpaper.sh" select &
+                ;;
+            *"Display Scale"*)
+                "$HOME/.config/hypr/scripts/display_scale.sh" menu &
                 ;;
             *"Font and Text"*)
                 "$HOME/.config/hypr/scripts/fontsize.sh" menu &
