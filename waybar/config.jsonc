@@ -13,7 +13,8 @@
         "hyprland/window"
     ],
     "modules-center": [
-        "clock"
+        "custom/clock-time",
+        "custom/clock-date"
     ],
     "modules-right": [
         "network",
@@ -54,9 +55,21 @@
         "spacing": 8
     },
 
-    "clock": {
-        "format": "  {:%H:%M     %a, %b %d}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    "custom/clock-time": {
+        "exec": "$HOME/.config/hypr/scripts/clock_toggle.sh",
+        "interval": 5,
+        "signal": 8,
+        "tooltip": true,
+        "tooltip-format": "Click to toggle 24h / 12h format",
+        "on-click": "$HOME/.config/hypr/scripts/clock_toggle.sh toggle"
+    },
+
+    "custom/clock-date": {
+        "exec": "date '+  %a, %b %d'",
+        "interval": 60,
+        "tooltip": true,
+        "tooltip-format": "Click to open calendar",
+        "on-click": "$HOME/.config/hypr/scripts/calendar_popup.py"
     },
 
     "network": {

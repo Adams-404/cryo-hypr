@@ -4,7 +4,7 @@
     border: none;
     border-radius: 0px;
     font-family: "JetBrains Mono", "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: bold;
     min-height: 0;
 }
@@ -17,6 +17,8 @@ window#waybar {
 /* Base floating pill styling for every module individually */
 #workspaces,
 #clock,
+#custom-clock-time,
+#custom-clock-date,
 #pulseaudio,
 #backlight,
 #network,
@@ -85,11 +87,34 @@ window#waybar.empty #window {
     color: #1a1b26;
 }
 
-/* Center: Clock pill */
+/* Center: Clock pill (split into clickable Time & Date halves) */
 #clock {
     color: @accent_color;
     font-weight: 800;
     padding: 3px 16px;
+}
+
+#custom-clock-time {
+    color: @accent_color;
+    font-weight: 800;
+    border-radius: 14px 0 0 14px;
+    border-right: none;
+    margin-right: 0px;
+    padding: 3px 8px 3px 16px;
+}
+
+#custom-clock-date {
+    color: @accent_color;
+    font-weight: 800;
+    border-radius: 0 14px 14px 0;
+    border-left: none;
+    margin-left: 0px;
+    padding: 3px 16px 3px 8px;
+}
+
+#custom-clock-time:hover,
+#custom-clock-date:hover {
+    background: @accent_alpha;
 }
 
 /* Right: Network speed with fixed min-width to prevent module jitter and date shifting */

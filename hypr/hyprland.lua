@@ -477,6 +477,13 @@ hl.layer_rule({
     ignore_alpha = 0.05,
 })
 
+hl.layer_rule({
+    name         = "blur-calendar-popup",
+    match        = { namespace = "^calendar-popup$" },
+    blur         = true,
+    ignore_alpha = 0.05,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
