@@ -28,6 +28,13 @@
   "hide-on-clear": false,
   "hide-on-action": true,
   "text-empty": "No Notifications",
+  "scripts": {
+    "play-sound": {
+      "exec": "pw-play /usr/share/sounds/freedesktop/stereo/message-new-instant.oga",
+      "app-name": ".*",
+      "run-on": "receive"
+    }
+  },
   "widgets": [
     "title",
     "dnd",
