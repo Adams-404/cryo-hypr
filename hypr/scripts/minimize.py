@@ -1,22 +1,36 @@
 #!/usr/bin/env python3
 import json
-import os
 import subprocess
 import sys
 
 ICON_MAP = {
     "brave": "",
     "chrome": "",
+    "chromium": "",
     "firefox": "",
+    "zen": "",
     "kitty": "",
     "alacritty": "",
     "foot": "",
+    "wezterm": "",
+    "ghostty": "󰊠",
     "vlc": "󰕼",
+    "mpv": "",
     "nautilus": "",
-    "org.gnome.nautilus": "",
+    "thunar": "",
+    "dolphin": "",
     "code": "󰨞",
+    "cursor": "󰨞",
     "spotify": "",
     "discord": "",
+    "vesktop": "",
+    "slack": "",
+    "telegram": "",
+    "obs": "",
+    "gimp": "",
+    "pavucontrol": "",
+    "obsidian": "󰠮",
+    "steam": "",
 }
 
 
@@ -27,7 +41,9 @@ def hyprctl_json(cmd):
 
 def get_minimized():
     clients = hyprctl_json("clients")
-    return [c for c in clients if c.get("workspace", {}).get("name") == "special:minimized"]
+    items = [c for c in clients if c.get("workspace", {}).get("name") == "special:minimized"]
+    items.sort(key=lambda c: c.get("address", ""))
+    return items
 
 
 def icon_for(cls):
@@ -43,43 +59,37 @@ def signal_waybar():
 
 
 def minimize_active():
+    try:
+        active = hyprctl_json("activewindow")
+        addr = active.get("address")
+    except Exception:
+        addr = None
+    if not addr:
+        return
     subprocess.run(
-        ["hyprctl", "eval", 'hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized" }))'],
+        ["hyprctl", "eval", f'hl.dispatch(hl.dsp.window.move({{ address = "{addr}", workspace = "special:minimized" }}))'],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
     signal_waybar()
 
 
-def restore_window(address=None):
+def restore_window(arg=None):
     minimized = get_minimized()
     if not minimized:
         signal_waybar()
         return
 
-    if address is None:
-        if len(minimized) == 1:
-            target = minimized[0]
-        else:
-            # Let user pick if multiple windows are minimized
-            lines = []
-            for c in minimized:
-                ic = icon_for(c.get("class", ""))
-                title = (c.get("title") or c.get("class") or "Window")[:48]
-                lines.append(f"{ic}  {title}  [{c['address']}]")
-            proc = subprocess.run(
-                ["wofi", "--dmenu", "--prompt", "Restore minimized window...", "--width", "460", "--height", "260"],
-                input="\n".join(lines),
-                text=True,
-                capture_output=True,
-            )
-            chosen = proc.stdout.strip()
-            if not chosen or "[" not in chosen:
-                return
-            addr = chosen.rsplit("[", 1)[-1].rstrip("]")
-            target = next((c for c in minimized if c["address"] == addr), minimized[0])
-    else:
-        target = next((c for c in minimized if c["address"] == address), minimized[0])
+    target = None
+    if arg is not None and arg.isdigit():
+        idx = int(arg)
+        if 0 <= idx < len(minimized):
+            target = minimized[idx]
+    elif arg is not None:
+        target = next((c for c in minimized if c["address"] == arg), None)
+
+    if target is None:
+        target = minimized[0]
 
     active_ws = hyprctl_json("activeworkspace")["id"]
     addr = target["address"]
@@ -100,22 +110,25 @@ def restore_window(address=None):
     signal_waybar()
 
 
-def print_status():
+def print_status(slot=None):
     minimized = get_minimized()
+    if slot is not None:
+        idx = int(slot)
+        if idx < len(minimized):
+            c = minimized[idx]
+            ic = icon_for(c.get("class", ""))
+            title = c.get("title") or c.get("class") or "Window"
+            print(json.dumps({"text": ic, "tooltip": f"{title}\nClick to restore", "class": "has-minimized"}))
+        else:
+            print(json.dumps({"text": "", "tooltip": "", "class": "empty"}))
+        return
+
     if not minimized:
         print(json.dumps({"text": "", "tooltip": "", "class": "empty"}))
         return
     icons = " ".join(icon_for(c.get("class", "")) for c in minimized)
     titles = "\n".join(f"• {c.get('title') or c.get('class')}" for c in minimized)
-    print(
-        json.dumps(
-            {
-                "text": icons,
-                "tooltip": f"Minimized (click to restore):\n{titles}",
-                "class": "has-minimized",
-            }
-        )
-    )
+    print(json.dumps({"text": icons, "tooltip": f"Minimized (click to restore):\n{titles}", "class": "has-minimized"}))
 
 
 if __name__ == "__main__":
@@ -125,4 +138,4 @@ if __name__ == "__main__":
     elif action == "restore":
         restore_window(sys.argv[2] if len(sys.argv) > 2 else None)
     else:
-        print_status()
+        print_status(sys.argv[2] if len(sys.argv) > 2 else None)

@@ -317,8 +317,9 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(0)) -- True Fullscreen
 
 -- Handle app-requested minimize (e.g. Brave's titlebar "Minimize" menu)
 hl.on("window.minimize", function(win)
-    if win and win.address then
-        hl.dispatch(hl.dsp.window.move({ address = win.address, workspace = "special:minimized" }))
+    local target = (win and win.address) and win or hl.get_active_window()
+    if target and target.address then
+        hl.dispatch(hl.dsp.window.move({ address = target.address, workspace = "special:minimized" }))
         hl.exec_cmd("pkill -SIGRTMIN+9 waybar")
     end
 end)

@@ -17,7 +17,12 @@ window#waybar {
 /* Base floating pill styling for every module individually */
 #workspaces,
 #clock,
-#custom-minimized,
+#custom-minimized-0,
+#custom-minimized-1,
+#custom-minimized-2,
+#custom-minimized-3,
+#custom-minimized-4,
+#custom-minimized-5,
 #custom-clock-time,
 #custom-clock-date,
 #pulseaudio,
@@ -95,7 +100,12 @@ window#waybar.empty #window {
     padding: 3px 16px;
 }
 
-#custom-minimized.empty {
+#custom-minimized-0.empty,
+#custom-minimized-1.empty,
+#custom-minimized-2.empty,
+#custom-minimized-3.empty,
+#custom-minimized-4.empty,
+#custom-minimized-5.empty {
     background: transparent;
     border: none;
     padding: 0;
@@ -121,16 +131,26 @@ window#waybar.empty #window {
     }
 }
 
-#custom-minimized.has-minimized {
+#custom-minimized-0.has-minimized,
+#custom-minimized-1.has-minimized,
+#custom-minimized-2.has-minimized,
+#custom-minimized-3.has-minimized,
+#custom-minimized-4.has-minimized,
+#custom-minimized-5.has-minimized {
     color: @accent_color;
     background: @accent_alpha;
     border: 1px solid @accent_color;
-    padding: 3px 12px;
+    padding: 3px 10px;
     font-size: 13px;
     animation: minimize-dance 1.4s ease-in-out infinite;
 }
 
-#custom-minimized.has-minimized:hover {
+#custom-minimized-0.has-minimized:hover,
+#custom-minimized-1.has-minimized:hover,
+#custom-minimized-2.has-minimized:hover,
+#custom-minimized-3.has-minimized:hover,
+#custom-minimized-4.has-minimized:hover,
+#custom-minimized-5.has-minimized:hover {
     background: @accent_color;
     color: #1a1b26;
 }
