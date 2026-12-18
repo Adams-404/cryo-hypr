@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 if pgrep -x "wofi" > /dev/null; then
     killall -q wofi
-    pkill -f "wofi_backdrop.py" 2>/dev/null
+    pkill -f "[w]ofi_backdrop.py" 2>/dev/null
     exit 0
 fi
 
-pkill -f "wofi_backdrop.py" 2>/dev/null
+pkill -f "[w]ofi_backdrop.py" 2>/dev/null
 "$HOME/.config/hypr/scripts/wofi_backdrop.py" &
 BACKDROP_PID=$!
 
@@ -16,4 +16,4 @@ else
 fi
 
 kill "$BACKDROP_PID" 2>/dev/null
-pkill -f "wofi_backdrop.py" 2>/dev/null
+pkill -f "[w]ofi_backdrop.py" 2>/dev/null
