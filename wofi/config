@@ -12,3 +12,4 @@ image_size=32
 gtk_dark=true
 layer=overlay
 dynamic_lines=true
+close_on_focus_loss=true

@@ -7,6 +7,7 @@ from datetime import date
 
 import gi
 gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
 gi.require_version("GtkLayerShell", "0.1")
 from gi.repository import Gdk, GLib, Gtk, GtkLayerShell
 
@@ -255,7 +256,8 @@ class CalendarPopup(Gtk.Window):
         return False
 
     def on_focus_out(self, _widget, _event):
-        self.animate_close()
+        if self.anim_step >= 4:
+            self.animate_close()
         return False
 
     def cleanup(self, *_args):

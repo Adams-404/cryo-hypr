@@ -79,7 +79,7 @@ class WallpaperPicker(Gtk.Window):
         GtkLayerShell.init_for_window(self)
         GtkLayerShell.set_layer(self, GtkLayerShell.Layer.OVERLAY)
         GtkLayerShell.set_namespace(self, "wallpaper-picker")
-        GtkLayerShell.set_keyboard_mode(self, GtkLayerShell.KeyboardMode.EXCLUSIVE)
+        GtkLayerShell.set_keyboard_mode(self, GtkLayerShell.KeyboardMode.ON_DEMAND)
 
         # Store initial wallpaper for cancel/revert
         self.initial_wallpaper = ""
@@ -105,6 +105,7 @@ class WallpaperPicker(Gtk.Window):
         self.setup_ui()
 
         self.connect("key-press-event", self.on_key_press)
+        self.connect("focus-out-event", lambda *_: self.cancel_and_revert())
         self.connect("destroy", self.on_destroy)
 
         # Select initial wallpaper or first item
