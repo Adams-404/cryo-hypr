@@ -382,7 +382,7 @@ hl.bind(mainMod .. " + mouse:272", function()
         end
         hl.dispatch(hl.dsp.focus({ workspace = target_ws }))
     end
-end, { mouse = true, release = true })
+end, { release = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
