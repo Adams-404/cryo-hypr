@@ -61,7 +61,7 @@ def signal_waybar():
 
 def minimize_active():
     subprocess.run(
-        ["hyprctl", "eval", 'hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", silent = true }))'],
+        ["hyprctl", "eval", 'hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized" }))'],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
@@ -94,7 +94,7 @@ def restore_window(arg=None):
         [
             "hyprctl",
             "eval",
-            f'hl.dispatch(hl.dsp.window.move({{ address = "{addr}", workspace = {active_ws}, silent = true }}))',
+            f'hl.dispatch(hl.dsp.window.move({{ address = "{addr}", workspace = {active_ws} }}))',
         ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
