@@ -302,7 +302,7 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 
 -- Maximize and Fullscreen
-hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen(1)) -- Maximize (keeps bar)
+hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen_state({ internal = 1, client = 0, action = "toggle" })) -- Maximize (keeps bar)
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(0)) -- True Fullscreen
 
 -- Exit session
