@@ -286,6 +286,19 @@ hl.device({
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
+-- Register global binds in both default and empty_desktop submaps
+local orig_bind = hl.bind
+hl.bind = function(key, action, opts)
+    orig_bind(key, action, opts)
+    local sub_opts = { submap = "empty_desktop" }
+    if opts then
+        for k, v in pairs(opts) do
+            sub_opts[k] = v
+        end
+    end
+    orig_bind(key, action, sub_opts)
+end
+
 -- App & Workspace Switcher:
 -- Alt+Tab smoothly switches between workspaces; Super+Tab for visual window switcher
 hl.bind("ALT + Tab", hl.dsp.focus({ workspace = "e+1" }))
@@ -405,6 +418,41 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
+hl.bind = orig_bind
+
+-- Spotlight-style type-to-search on empty workspaces (no focused window)
+local spotlight_keys = {
+    "a","b","c","d","e","f","g","h","i","j","k","l","m",
+    "n","o","p","q","r","s","t","u","v","w","x","y","z",
+    "0","1","2","3","4","5","6","7","8","9"
+}
+for _, k in ipairs(spotlight_keys) do
+    hl.bind(k, function()
+        hl.dispatch(hl.dsp.submap("reset"))
+        hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/menu.sh " .. k)
+    end, { submap = "empty_desktop" })
+end
+hl.bind("Escape", hl.dsp.submap("reset"), { submap = "empty_desktop" })
+
+local function sync_empty_desktop_submap()
+    if hl.get_active_window() == nil then
+        hl.dispatch(hl.dsp.submap("empty_desktop"))
+    else
+        hl.dispatch(hl.dsp.submap("reset"))
+    end
+end
+
+hl.on("window.active", function(win)
+    if win == nil then
+        hl.dispatch(hl.dsp.submap("empty_desktop"))
+    else
+        hl.dispatch(hl.dsp.submap("reset"))
+    end
+end)
+hl.on("workspace.active", function()
+    sync_empty_desktop_submap()
+end)
+
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
@@ -493,13 +541,4 @@ hl.window_rule({
 
     move  = "20 monitor_h-120",
     float = true,
-})
-
-hl.window_rule({
-    name       = "wofi-floating",
-    match      = { class = "^wofi$" },
-
-    float      = true,
-    center     = true,
-    dim_around = true,
 })
