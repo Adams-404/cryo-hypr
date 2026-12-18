@@ -10,6 +10,7 @@ ICON_MAP = {
     "firefox": "",
     "zen": "",
     "kitty": "",
+    "konsole": "",
     "alacritty": "",
     "foot": "",
     "wezterm": "",
@@ -59,15 +60,8 @@ def signal_waybar():
 
 
 def minimize_active():
-    try:
-        active = hyprctl_json("activewindow")
-        addr = active.get("address")
-    except Exception:
-        addr = None
-    if not addr:
-        return
     subprocess.run(
-        ["hyprctl", "eval", f'hl.dispatch(hl.dsp.window.move({{ address = "{addr}", workspace = "special:minimized" }}))'],
+        ["hyprctl", "eval", 'hl.dispatch(hl.dsp.window.move({ workspace = "special:minimized", silent = true }))'],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
@@ -78,6 +72,9 @@ def restore_window(arg=None):
     minimized = get_minimized()
     if not minimized:
         signal_waybar()
+        return
+
+    if arg is None and len(minimized) > 1:
         return
 
     target = None
@@ -97,7 +94,7 @@ def restore_window(arg=None):
         [
             "hyprctl",
             "eval",
-            f'hl.dispatch(hl.dsp.window.move({{ address = "{addr}", workspace = {active_ws} }}))',
+            f'hl.dispatch(hl.dsp.window.move({{ address = "{addr}", workspace = {active_ws}, silent = true }}))',
         ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,

@@ -319,7 +319,7 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(0)) -- True Fullscreen
 hl.on("window.minimize", function(win)
     local target = (win and win.address) and win or hl.get_active_window()
     if target and target.address then
-        hl.dispatch(hl.dsp.window.move({ address = target.address, workspace = "special:minimized" }))
+        hl.dispatch(hl.dsp.window.move({ address = target.address, workspace = "special:minimized", silent = true }))
         hl.exec_cmd("pkill -SIGRTMIN+9 waybar")
     end
 end)
