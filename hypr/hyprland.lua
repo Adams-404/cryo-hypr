@@ -315,6 +315,14 @@ hl.bind(mainMod .. " + H", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/s
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/minimize.py restore")) -- Restore minimized
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(0)) -- True Fullscreen
 
+-- Handle app-requested minimize (e.g. Brave's titlebar "Minimize" menu)
+hl.on("window.minimize", function(win)
+    if win and win.address then
+        hl.dispatch(hl.dsp.window.move({ address = win.address, workspace = "special:minimized" }))
+        hl.exec_cmd("pkill -SIGRTMIN+9 waybar")
+    end
+end)
+
 -- Exit session
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
