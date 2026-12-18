@@ -10,6 +10,7 @@
 
     "modules-left": [
         "hyprland/workspaces",
+        "custom/minimized",
         "hyprland/window"
     ],
     "modules-center": [
@@ -42,6 +43,15 @@
         "on-scroll-down": "$HOME/.config/hypr/scripts/ws_scroll r+1",
         "on-scroll-left": "$HOME/.config/hypr/scripts/ws_scroll r-1",
         "on-scroll-right": "$HOME/.config/hypr/scripts/ws_scroll r+1"
+    },
+
+    "custom/minimized": {
+        "exec": "$HOME/.config/hypr/scripts/minimize.py status",
+        "interval": 2,
+        "signal": 9,
+        "return-type": "json",
+        "on-click": "$HOME/.config/hypr/scripts/minimize.py restore",
+        "tooltip": true
     },
 
     "hyprland/window": {

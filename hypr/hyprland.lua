@@ -163,6 +163,7 @@ hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, da
 hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windows",       enabled = true,  speed = 4.5,  spring = "easy" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 4, bezier = "easeOutQuint", style = "slidefadevert -80%" })
 hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.0,  spring = "easy",         style = "popin 85%" })
 hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 2.5,  bezier = "easeOutQuint", style = "popin 85%" })
 hl.animation({ leaf = "windowsMove",   enabled = true,  speed = 4.5,  bezier = "easeOutQuint" })
@@ -308,8 +309,10 @@ hl.bind("ALT + F4", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.window.kill())
 -- closeWindowBind:set_enabled(false)
 
--- Maximize and Fullscreen
+-- Maximize, Minimize, and Fullscreen
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen_state({ internal = 1, client = 0, action = "toggle" })) -- Maximize (keeps bar)
+hl.bind(mainMod .. " + H", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/minimize.py minimize")) -- Minimize to status bar
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/minimize.py restore")) -- Restore minimized
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(0)) -- True Fullscreen
 
 -- Exit session

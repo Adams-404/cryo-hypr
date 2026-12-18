@@ -17,6 +17,7 @@ window#waybar {
 /* Base floating pill styling for every module individually */
 #workspaces,
 #clock,
+#custom-minimized,
 #custom-clock-time,
 #custom-clock-date,
 #pulseaudio,
@@ -92,6 +93,41 @@ window#waybar.empty #window {
     color: @accent_color;
     font-weight: 800;
     padding: 3px 16px;
+}
+
+#custom-minimized.empty {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+@keyframes minimize-dance {
+    0%, 100% {
+        padding-top: 3px;
+        padding-bottom: 3px;
+        box-shadow: 0 0 4px @accent_alpha;
+    }
+    50% {
+        padding-top: 1px;
+        padding-bottom: 5px;
+        box-shadow: 0 0 12px @accent_color;
+    }
+}
+
+#custom-minimized.has-minimized {
+    color: @accent_color;
+    background: @accent_alpha;
+    border: 1px solid @accent_color;
+    padding: 3px 12px;
+    font-size: 13px;
+    animation: minimize-dance 1.4s ease-in-out infinite;
+}
+
+#custom-minimized.has-minimized:hover {
+    background: @accent_color;
+    color: #1a1b26;
 }
 
 #custom-clock-time {
