@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 
-# Kill existing instances if any to avoid duplicates
+# Stop mako (including systemd D-Bus activation) and existing swaync/waybar
+systemctl --user stop mako.service 2>/dev/null
 killall waybar 2>/dev/null
 killall mako swaync 2>/dev/null
+
+# Start notification daemon early so it claims org.freedesktop.Notifications before mako can
+swaync & disown
 
 # Restore persistent glass preset (applies blur without spawning extra bars)
 "$HOME/.config/hypr/scripts/glass.sh" restore
@@ -21,9 +25,6 @@ fi
 if [ -n "$WALLPAPER" ] && [ -f "$HOME/.config/hypr/scripts/extract_colors.py" ]; then
     python3 "$HOME/.config/hypr/scripts/extract_colors.py" "$WALLPAPER"
 fi
-
-# Start notification daemon
-swaync & disown
 
 # Start status bar with dynamic theme and IPC compatibility shim
 "$HOME/.config/hypr/scripts/launch_waybar.sh" & disown
