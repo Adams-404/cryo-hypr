@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-hyprctl eval 'hl.dispatch(hl.dsp.submap("reset"))' >/dev/null 2>&1
-
 if pgrep -x "wofi" > /dev/null; then
     killall -q wofi
     pkill -f "wofi_backdrop.py" 2>/dev/null

@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # cryo-hypr Unified Settings & Preferences Hub
-hyprctl eval 'hl.dispatch(hl.dsp.submap("reset"))' >/dev/null 2>&1
 
 # If wofi is already running, toggle it off
 if pgrep -x "wofi" >/dev/null; then
